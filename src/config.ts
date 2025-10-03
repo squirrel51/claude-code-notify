@@ -14,6 +14,7 @@ export interface Config {
 
   // 摘要配置
   summaryMaxLength: number;
+  summaryFormat: 'structured' | 'classic';
 
   // SMTP配置
   smtp: {
@@ -47,6 +48,7 @@ export function loadConfig(): Config {
   const config: Config = {
     geminiApiKey: process.env.GEMINI_API_KEY || '',
     summaryMaxLength: parseInt(process.env.SUMMARY_MAX_LENGTH || '100', 10),
+    summaryFormat: (process.env.SUMMARY_FORMAT === 'classic' ? 'classic' : 'structured'),
     smtp: {
       host: process.env.SMTP_HOST || 'smtp.gmail.com',
       port: parseInt(process.env.SMTP_PORT || '587', 10),

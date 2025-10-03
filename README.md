@@ -77,6 +77,8 @@ GEMINI_API_KEY=your_api_key_here
 
 # 摘要配置
 SUMMARY_MAX_LENGTH=100
+# 摘要格式：structured（结构化三段式，推荐）| classic（经典简洁格式）
+SUMMARY_FORMAT=structured
 
 # SMTP邮件配置（Gmail示例）
 SMTP_HOST=smtp.gmail.com
@@ -174,20 +176,47 @@ npm run build
 
 ## 🎯 使用示例
 
-### 桌面通知效果
+### 结构化格式摘要（默认）
+
+**桌面通知效果**
+
+```
+标题: Claude Code 回复摘要 (14:30)
+内容: 📋 代码分析 | payment.ts
+      → 排查订单支付流程异常，定位到第127行空指针问题
+      ✓ 已修复并添加错误处理
+```
+
+**邮件内容**
+
+邮件包含:
+- 📋 结构化的摘要内容（任务类型、主要对象、核心操作、结果状态）
+- ⏰ 生成时间戳
+- 📄 完整的原始回复内容（可折叠查看）
+
+**结构化格式示例：**
+
+```
+📋 Git操作 | feature/user-auth
+→ 审查3个提交记录，发现配置文件冲突
+→ 待解决：合并main分支前需处理冲突
+```
+
+```
+📋 性能优化 | Home.tsx
+→ 实现代码分割、组件懒加载、移除冗余依赖
+✓ 加载时间从3.2s降至1.1s
+```
+
+### 经典格式摘要
+
+将 `.env` 中的 `SUMMARY_FORMAT` 设置为 `classic` 即可使用经典简洁格式：
 
 ```
 标题: Claude Code 回复摘要 (14:30)
 内容: Claude已完成代码重构任务，优化了数据库查询性能，
       添加了索引并实现了缓存机制...
 ```
-
-### 邮件内容
-
-邮件包含:
-- 📋 格式化的摘要内容
-- ⏰ 生成时间戳
-- 📄 完整的原始回复内容（可折叠查看）
 
 ## 🔧 项目结构
 
@@ -219,6 +248,7 @@ claude-code-notify/
 |--------|------|--------|------|
 | `GEMINI_API_KEY` | Gemini API 密钥 | - | ✅ |
 | `SUMMARY_MAX_LENGTH` | 摘要最大字数 | 100 | ❌ |
+| `SUMMARY_FORMAT` | 摘要格式：`structured`（结构化三段式）或 `classic`（经典简洁格式） | structured | ❌ |
 | `SMTP_HOST` | SMTP 服务器地址 | smtp.gmail.com | ⚠️* |
 | `SMTP_PORT` | SMTP 端口 | 587 | ⚠️* |
 | `SMTP_SECURE` | 是否使用 SSL | false | ❌ |
@@ -342,6 +372,31 @@ DEBUG=true
 - 通知和邮件发送状态
 
 ## 🚀 高级用法
+
+### 自定义摘要格式
+
+**结构化格式（推荐）：**
+
+结构化格式使用三段式布局，清晰展示任务类型、主要对象、核心操作和结果状态：
+
+```env
+SUMMARY_FORMAT=structured
+```
+
+格式示例：
+```
+📋 [任务类型] | [主要对象]
+→ [核心操作摘要]
+✓ [关键结果] / → [待完成事项]
+```
+
+**经典格式：**
+
+经典格式生成简洁的单段落摘要，适合喜欢传统风格的用户：
+
+```env
+SUMMARY_FORMAT=classic
+```
 
 ### 自定义摘要长度
 
