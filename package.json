@@ -1,0 +1,33 @@
+{
+  "name": "claude-code-notify",
+  "version": "1.2.1",
+  "description": "Claude Code 智能通知工具 - 自动生成摘要并发送桌面通知和邮件提醒",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "hook": "node dist/index.js"
+  },
+  "keywords": [
+    "claude-code",
+    "hook",
+    "notification",
+    "email",
+    "summary"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@google/genai": "^1.21.0",
+    "dotenv": "^16.4.7",
+    "node-notifier": "^10.0.1",
+    "nodemailer": "^6.9.16"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/node-notifier": "^8.0.5",
+    "@types/nodemailer": "^6.4.17",
+    "typescript": "^5.7.2"
+  }
+}
