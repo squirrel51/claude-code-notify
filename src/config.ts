@@ -9,8 +9,10 @@ const envPath = join(__dirname, '..', '.env');
 dotenv.config({ path: envPath });
 
 export interface Config {
-  // Gemini API配置
-  geminiApiKey: string;
+  // DeepSeek API配置
+  deepseekApiKey: string;
+  deepseekApiBaseUrl: string;
+  deepseekModel: string;
 
   // 摘要配置
   summaryMaxLength: number;
@@ -46,7 +48,9 @@ export interface Config {
  */
 export function loadConfig(): Config {
   const config: Config = {
-    geminiApiKey: process.env.GEMINI_API_KEY || '',
+    deepseekApiKey: process.env.DEEPSEEK_API_KEY || '',
+    deepseekApiBaseUrl: process.env.DEEPSEEK_API_BASE_URL || 'https://api.deepseek.com',
+    deepseekModel: process.env.DEEPSEEK_MODEL || 'deepseek-chat',
     summaryMaxLength: parseInt(process.env.SUMMARY_MAX_LENGTH || '100', 10),
     summaryFormat: (process.env.SUMMARY_FORMAT === 'classic' ? 'classic' : 'structured'),
     smtp: {
@@ -68,8 +72,8 @@ export function loadConfig(): Config {
   };
 
   // 验证必需配置
-  if (!config.geminiApiKey) {
-    throw new Error('缺少GEMINI_API_KEY环境变量');
+  if (!config.deepseekApiKey) {
+    throw new Error('缺少DEEPSEEK_API_KEY环境变量');
   }
 
   if (config.emailEnabled) {

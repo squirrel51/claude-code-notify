@@ -1,4 +1,4 @@
-import { GoogleGenAI } from '@google/genai';
+import OpenAI from 'openai';
 import { debugLog, loadConfig } from './config.js';
 
 /**
@@ -245,7 +245,7 @@ function generateClassicSummary(lines: string[], content: string, maxLength: num
 }
 
 /**
- * 使用 Gemini API 生成回复内容的摘要
+ * 使用 DeepSeek API 生成回复内容的摘要
  * @param content 原始回复内容
  * @param maxLength 最大字数限制
  * @returns 生成的摘要
@@ -257,9 +257,10 @@ export async function generateSummary(content: string, maxLength?: number): Prom
 
   debugLog('开始生成摘要，原文长度:', content.length, '目标摘要长度:', summaryMaxLength, '格式:', format);
 
-  // 初始化 Gemini API 客户端
-  const ai = new GoogleGenAI({
-    apiKey: config.geminiApiKey,
+  // 初始化 DeepSeek API 客户端（使用 OpenAI SDK）
+  const openai = new OpenAI({
+    baseURL: config.deepseekApiBaseUrl,
+    apiKey: config.deepseekApiKey,
   });
 
   // 设置超时：5秒内如果API没响应，使用本地算法
@@ -319,16 +320,28 @@ ${content}
 请直接输出摘要内容，不要包含任何前缀或后缀说明。`;
     }
 
-    const response = await ai.models.generateContent({
-      model: 'gemini-2.0-flash-exp',
-      contents: prompt,
-      config: {
-        maxOutputTokens: 500,
-        temperature: 0.3,
-      },
+    const completion = await openai.chat.completions.create({
+      model: config.deepseekModel,
+      messages: [
+        {
+          role: 'system',
+          content: '你是一个专业的文本摘要助手，擅长提取关键信息并生成简洁的摘要。'
+        },
+        {
+          role: 'user',
+          content: prompt
+        }
+      ],
+      max_tokens: 500,
+      temperature: 0.3,
     });
 
-    return response.text;
+    const summaryContent = completion.choices[0]?.message?.content;
+    if (!summaryContent) {
+      throw new Error('API返回的消息中没有文本内容');
+    }
+
+    return summaryContent;
   })();
 
   const timeoutPromise = new Promise<string>((_, reject) => {
