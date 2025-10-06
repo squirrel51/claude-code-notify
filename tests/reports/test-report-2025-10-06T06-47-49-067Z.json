@@ -1,0 +1,689 @@
+{
+  "total": 97,
+  "passed": 64,
+  "failed": 33,
+  "skipped": 0,
+  "passRate": "65.98",
+  "duration": 307991,
+  "results": [
+    {
+      "name": "配置加载与环境验证 > 应该在缺少 DEEPSEEK_API_KEY 时抛出错误",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 1
+    },
+    {
+      "name": "配置加载与环境验证 > 应该正确设置所有默认值",
+      "status": "failed",
+      "error": "邮件功能已启用，但缺少SMTP认证信息",
+      "stack": "Error: 邮件功能已启用，但缺少SMTP认证信息\n    at loadConfig (file:///D:/github/claude_code_hooks/dist/config.js:42:19)\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-01-config.js:54:18)\n    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 0
+    },
+    {
+      "name": "配置加载与环境验证 > 应该正确加载自定义配置",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 0
+    },
+    {
+      "name": "配置加载与环境验证 > 应该在启用邮件但缺少SMTP配置时抛出错误",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 1
+    },
+    {
+      "name": "配置加载与环境验证 > 应该在启用邮件但未配置收件人时抛出错误",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 1
+    },
+    {
+      "name": "配置加载与环境验证 > 应该在禁用邮件时不验证SMTP配置",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 0
+    },
+    {
+      "name": "配置加载与环境验证 > 应该正确解析多个收件人",
+      "status": "failed",
+      "error": "邮件功能已启用，但缺少SMTP认证信息",
+      "stack": "Error: 邮件功能已启用，但缺少SMTP认证信息\n    at loadConfig (file:///D:/github/claude_code_hooks/dist/config.js:42:19)\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-01-config.js:149:18)\n    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 1
+    },
+    {
+      "name": "配置加载与环境验证 > 应该过滤空白收件人",
+      "status": "failed",
+      "error": "邮件功能已启用，但缺少SMTP认证信息",
+      "stack": "Error: 邮件功能已启用，但缺少SMTP认证信息\n    at loadConfig (file:///D:/github/claude_code_hooks/dist/config.js:42:19)\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-01-config.js:162:18)\n    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 0
+    },
+    {
+      "name": "配置加载与环境验证 > 应该正确验证 summaryFormat",
+      "status": "failed",
+      "error": "邮件功能已启用，但缺少SMTP认证信息",
+      "stack": "Error: 邮件功能已启用，但缺少SMTP认证信息\n    at loadConfig (file:///D:/github/claude_code_hooks/dist/config.js:42:19)\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-01-config.js:172:16)\n    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 1
+    },
+    {
+      "name": "配置加载与环境验证 > 应该正确解析数值类型",
+      "status": "failed",
+      "error": "邮件功能已启用，但缺少SMTP认证信息",
+      "stack": "Error: 邮件功能已启用，但缺少SMTP认证信息\n    at loadConfig (file:///D:/github/claude_code_hooks/dist/config.js:42:19)\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-01-config.js:191:18)\n    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 0
+    },
+    {
+      "name": "配置加载与环境验证 > 应该在 debug=true 时输出日志",
+      "status": "failed",
+      "error": "邮件功能已启用，但缺少SMTP认证信息",
+      "stack": "Error: 邮件功能已启用，但缺少SMTP认证信息\n    at loadConfig (file:///D:/github/claude_code_hooks/dist/config.js:42:19)\n    at debugLog (file:///D:/github/claude_code_hooks/dist/config.js:54:20)\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-01-config.js:205:3)\n    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 1
+    },
+    {
+      "name": "配置加载与环境验证 > 应该在 debug=false 时不输出日志",
+      "status": "failed",
+      "error": "邮件功能已启用，但缺少SMTP认证信息",
+      "stack": "Error: 邮件功能已启用，但缺少SMTP认证信息\n    at loadConfig (file:///D:/github/claude_code_hooks/dist/config.js:42:19)\n    at debugLog (file:///D:/github/claude_code_hooks/dist/config.js:54:20)\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-01-config.js:222:3)\n    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 1
+    },
+    {
+      "name": "配置加载与环境验证 > 应该能够从 .env 文件加载配置",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 0
+    },
+    {
+      "name": "Transcript 解析功能 > 应该正确提取包含文本的 assistant 消息",
+      "status": "failed",
+      "error": "未找到包含文本内容的assistant消息",
+      "stack": "Error: 未找到包含文本内容的assistant消息\n    at parseTranscript (file:///D:/github/claude_code_hooks/dist/transcript-parser.js:65:19)\n    at async Object.fn (file:///D:/github/claude_code_hooks/tests/test-02-transcript-parser.js:51:18)\n    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 2
+    },
+    {
+      "name": "Transcript 解析功能 > 应该合并多个文本块",
+      "status": "failed",
+      "error": "未找到包含文本内容的assistant消息",
+      "stack": "Error: 未找到包含文本内容的assistant消息\n    at parseTranscript (file:///D:/github/claude_code_hooks/dist/transcript-parser.js:65:19)\n    at async Object.fn (file:///D:/github/claude_code_hooks/tests/test-02-transcript-parser.js:75:18)\n    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 2
+    },
+    {
+      "name": "Transcript 解析功能 > 应该跳过纯工具调用的消息并向前查找",
+      "status": "failed",
+      "error": "未找到包含文本内容的assistant消息",
+      "stack": "Error: 未找到包含文本内容的assistant消息\n    at parseTranscript (file:///D:/github/claude_code_hooks/dist/transcript-parser.js:65:19)\n    at async Object.fn (file:///D:/github/claude_code_hooks/tests/test-02-transcript-parser.js:113:18)\n    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 1
+    },
+    {
+      "name": "Transcript 解析功能 > 应该提取混合内容中的文本部分",
+      "status": "failed",
+      "error": "未找到包含文本内容的assistant消息",
+      "stack": "Error: 未找到包含文本内容的assistant消息\n    at parseTranscript (file:///D:/github/claude_code_hooks/dist/transcript-parser.js:65:19)\n    at async Object.fn (file:///D:/github/claude_code_hooks/tests/test-02-transcript-parser.js:141:18)\n    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 3
+    },
+    {
+      "name": "Transcript 解析功能 > 应该在没有 assistant 消息时抛出错误",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 2
+    },
+    {
+      "name": "Transcript 解析功能 > 应该在所有消息都是纯工具调用时抛出错误",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 1
+    },
+    {
+      "name": "Transcript 解析功能 > 应该正确提取会话元数据",
+      "status": "failed",
+      "error": "断言失败: 期望真值，实际为 undefined",
+      "stack": "Error: 断言失败: 期望真值，实际为 undefined\n    at Assert.truthy (file:///D:/github/claude_code_hooks/tests/test-framework.js:195:13)\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-02-transcript-parser.js:222:10)\n    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 1
+    },
+    {
+      "name": "Transcript 解析功能 > 应该从最后一条 assistant 消息提取时间戳",
+      "status": "failed",
+      "error": "断言失败: 字符串 \"2025-10-06T06:42:41.100Z\" 不匹配模式 /2025-10-06T10:00:15/",
+      "stack": "Error: 断言失败: 字符串 \"2025-10-06T06:42:41.100Z\" 不匹配模式 /2025-10-06T10:00:15/\n    at Assert.match (file:///D:/github/claude_code_hooks/tests/test-framework.js:267:13)\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-02-transcript-parser.js:254:10)\n    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 1
+    },
+    {
+      "name": "Transcript 解析功能 > 应该在文件为空时抛出错误",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 0
+    },
+    {
+      "name": "Transcript 解析功能 > 应该在 JSON 格式损坏时抛出错误",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 2
+    },
+    {
+      "name": "Transcript 解析功能 > 应该在文件不存在时抛出错误",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 0
+    },
+    {
+      "name": "Transcript 解析功能 > 应该正确处理超长文本",
+      "status": "failed",
+      "error": "未找到包含文本内容的assistant消息",
+      "stack": "Error: 未找到包含文本内容的assistant消息\n    at parseTranscript (file:///D:/github/claude_code_hooks/dist/transcript-parser.js:65:19)\n    at async Object.fn (file:///D:/github/claude_code_hooks/tests/test-02-transcript-parser.js:307:18)\n    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 20
+    },
+    {
+      "name": "Transcript 解析功能 > 应该正确处理特殊字符和 Unicode",
+      "status": "failed",
+      "error": "未找到包含文本内容的assistant消息",
+      "stack": "Error: 未找到包含文本内容的assistant消息\n    at parseTranscript (file:///D:/github/claude_code_hooks/dist/transcript-parser.js:65:19)\n    at async Object.fn (file:///D:/github/claude_code_hooks/tests/test-02-transcript-parser.js:329:18)\n    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 2
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 应该能够调用 DeepSeek API 生成摘要",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 191
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 应该在 API 失败时使用本地算法",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 129
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 应该对短内容直接使用本地算法",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 41
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 本地算法应该清理 emoji 和颜文字",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 43
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 本地算法应该清理 markdown 标记",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 51
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 应该正确生成邮件主题",
+      "status": "failed",
+      "error": "主题应包含日期",
+      "stack": "Error: 主题应包含日期\n    at Assert.truthy (file:///D:/github/claude_code_hooks/tests/test-framework.js:195:13)\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-03-summarizer.js:164:10)\n    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 0
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 本地算法应该优先提取首段",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 47
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 本地算法应该识别关键词",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 45
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 本地算法应该提取列表项",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 43
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 应该能处理极长文本",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 81
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 应该能处理空文本或纯空白",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 42
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 应该正确处理特殊字符",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 41
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 应该支持不同的摘要格式配置",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 80
+    },
+    {
+      "name": "智能检测机制 > 首次运行应该返回 false",
+      "status": "failed",
+      "error": "状态文件应该被创建",
+      "stack": "Error: 状态文件应该被创建\n    at Assert.fileExists (file:///D:/github/claude_code_hooks/tests/test-framework.js:277:13)\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-04-smart-detector.js:50:10)\n    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 2
+    },
+    {
+      "name": "智能检测机制 > Transcript 无变化应该返回 false",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 9
+    },
+    {
+      "name": "智能检测机制 > Transcript 变化但时间间隔太短应该返回 false",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 116
+    },
+    {
+      "name": "智能检测机制 > 满足所有条件应该返回 true",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 3503
+    },
+    {
+      "name": "智能检测机制 > 同一会话60秒内不应重复通知",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 7027
+    },
+    {
+      "name": "智能检测机制 > 不同会话应该独立跟踪",
+      "status": "failed",
+      "error": "会话2应该独立通知",
+      "stack": "Error: 会话2应该独立通知\n    at Assert.equal (file:///D:/github/claude_code_hooks/tests/test-framework.js:169:13)\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-04-smart-detector.js:156:10)\n    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 3535
+    },
+    {
+      "name": "智能检测机制 > 会话切换应该重置通知间隔",
+      "status": "failed",
+      "error": "切换会话后应该能够立即通知",
+      "stack": "Error: 切换会话后应该能够立即通知\n    at Assert.equal (file:///D:/github/claude_code_hooks/tests/test-framework.js:169:13)\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-04-smart-detector.js:181:10)\n    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 4525
+    },
+    {
+      "name": "智能检测机制 > 应该正确读写状态文件",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 10
+    },
+    {
+      "name": "智能检测机制 > clearSessionState 应该删除状态文件",
+      "status": "failed",
+      "error": "状态文件应该存在",
+      "stack": "Error: 状态文件应该存在\n    at Assert.fileExists (file:///D:/github/claude_code_hooks/tests/test-framework.js:277:13)\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-04-smart-detector.js:209:10)\n    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 1
+    },
+    {
+      "name": "智能检测机制 > 文件修改应该导致哈希变化",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 121
+    },
+    {
+      "name": "智能检测机制 > 应该能处理大文件的哈希计算",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 4
+    },
+    {
+      "name": "智能检测机制 > 应该处理不存在的文件",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 0
+    },
+    {
+      "name": "智能检测机制 > 应该能处理快速连续调用",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 78
+    },
+    {
+      "name": "通知功能 > 应该能够发送桌面通知",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 6273
+    },
+    {
+      "name": "通知功能 > 应该能够处理特殊字符",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 7749
+    },
+    {
+      "name": "通知功能 > 应该能够处理长文本",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 7733
+    },
+    {
+      "name": "通知功能 > 应该能够处理空文本",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 148
+    },
+    {
+      "name": "通知功能 > 应该能够正确显示中文",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 7583
+    },
+    {
+      "name": "通知功能 > 应该包含正确的通知标题",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 7733
+    },
+    {
+      "name": "通知功能 > 应该能够快速连续发送多条通知",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 23201
+    },
+    {
+      "name": "通知功能 > 应该能够检测当前平台",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 0
+    },
+    {
+      "name": "通知功能 > 应该能够处理换行符",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 7732
+    },
+    {
+      "name": "通知功能 > 应该能够处理 Unicode 字符",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 7734
+    },
+    {
+      "name": "邮件功能 > 应该能够发送HTML邮件",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 0
+    },
+    {
+      "name": "邮件功能 > 应该能够发送摘要邮件",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 0
+    },
+    {
+      "name": "邮件功能 > 应该能够发送不带原始内容的摘要邮件",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 0
+    },
+    {
+      "name": "邮件功能 > 应该正确转义HTML特殊字符",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 0
+    },
+    {
+      "name": "邮件功能 > 应该能够处理超长摘要",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 0
+    },
+    {
+      "name": "邮件功能 > 应该能够发送给多个收件人",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 0
+    },
+    {
+      "name": "邮件功能 > 邮件应该包含正确的HTML结构",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 0
+    },
+    {
+      "name": "邮件功能 > 应该能够验证SMTP配置",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 0
+    },
+    {
+      "name": "邮件功能 > 应该能够处理SMTP连接错误",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 653
+    },
+    {
+      "name": "邮件功能 > 应该正确处理中文内容编码",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 0
+    },
+    {
+      "name": "主流程集成测试 > 应该能够完成完整的 Stop Hook 流程",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 30119
+    },
+    {
+      "name": "主流程集成测试 > 应该能够在智能检测模式下正确跳过",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 30122
+    },
+    {
+      "name": "主流程集成测试 > 应该能够在禁用所有功能时正常运行",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 30110
+    },
+    {
+      "name": "主流程集成测试 > 应该能够处理无效的 JSON 输入",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 280
+    },
+    {
+      "name": "主流程集成测试 > 应该能够处理 transcript 文件不存在",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 280
+    },
+    {
+      "name": "主流程集成测试 > 应该能够并行执行通知和邮件任务",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 30113
+    },
+    {
+      "name": "主流程集成测试 > 应该能够处理配置加载错误",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 30121
+    },
+    {
+      "name": "主流程集成测试 > 应该能够处理 stdin 读取超时",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 111
+    },
+    {
+      "name": "主流程集成测试 > 应该能够提取并使用会话元数据",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 30118
+    },
+    {
+      "name": "主流程集成测试 > DEBUG 模式应该输出详细日志",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 30124
+    },
+    {
+      "name": "边界条件与错误处理 > 应该能够处理极长的配置值",
+      "status": "failed",
+      "error": "require is not defined",
+      "stack": "ReferenceError: require is not defined\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:32:28)\n    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 1
+    },
+    {
+      "name": "边界条件与错误处理 > 应该能够处理空字符串配置",
+      "status": "failed",
+      "error": "require is not defined",
+      "stack": "ReferenceError: require is not defined\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:54:28)\n    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 0
+    },
+    {
+      "name": "边界条件与错误处理 > 应该能够处理配置中的特殊字符",
+      "status": "failed",
+      "error": "require is not defined",
+      "stack": "ReferenceError: require is not defined\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:74:28)\n    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 0
+    },
+    {
+      "name": "边界条件与错误处理 > 应该能够处理极小的 transcript 文件",
+      "status": "failed",
+      "error": "require is not defined",
+      "stack": "ReferenceError: require is not defined\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:91:31)\n    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 0
+    },
+    {
+      "name": "边界条件与错误处理 > 应该能够处理大型 transcript 文件",
+      "status": "failed",
+      "error": "require is not defined",
+      "stack": "ReferenceError: require is not defined\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:121:31)\n    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 2
+    },
+    {
+      "name": "边界条件与错误处理 > 应该能够处理损坏的 Unicode",
+      "status": "failed",
+      "error": "require is not defined",
+      "stack": "ReferenceError: require is not defined\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:144:31)\n    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 0
+    },
+    {
+      "name": "边界条件与错误处理 > 应该能够处理并发操作",
+      "status": "failed",
+      "error": "require is not defined",
+      "stack": "ReferenceError: require is not defined\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:154:57)\n    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 0
+    },
+    {
+      "name": "边界条件与错误处理 > 应该能够处理内存压力",
+      "status": "failed",
+      "error": "require is not defined",
+      "stack": "ReferenceError: require is not defined\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:180:31)\n    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 0
+    },
+    {
+      "name": "边界条件与错误处理 > 应该能够处理快速连续的文件操作",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 122
+    },
+    {
+      "name": "边界条件与错误处理 > 应该能够处理路径中的特殊字符",
+      "status": "failed",
+      "error": "require is not defined",
+      "stack": "ReferenceError: require is not defined\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:227:31)\n    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 1
+    },
+    {
+      "name": "边界条件与错误处理 > 应该能够访问系统临时目录",
+      "status": "failed",
+      "error": "require is not defined",
+      "stack": "ReferenceError: require is not defined\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:236:14)\n    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 0
+    },
+    {
+      "name": "边界条件与错误处理 > 应该能够正确处理环境变量覆盖",
+      "status": "failed",
+      "error": "require is not defined",
+      "stack": "ReferenceError: require is not defined\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:258:26)\n    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 0
+    },
+    {
+      "name": "边界条件与错误处理 > 应该能够处理异常的时间戳格式",
+      "status": "failed",
+      "error": "require is not defined",
+      "stack": "ReferenceError: require is not defined\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:281:38)\n    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 3
+    },
+    {
+      "name": "边界条件与错误处理 > 长时间运行的操作应该正常完成",
+      "status": "failed",
+      "error": "require is not defined",
+      "stack": "ReferenceError: require is not defined\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:293:20)\n    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)",
+      "duration": 0
+    },
+    {
+      "name": "边界条件与错误处理 > 应该能够正确清理资源",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 3
+    }
+  ]
+}

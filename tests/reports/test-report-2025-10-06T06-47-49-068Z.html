@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>测试报告 - Claude Code Hooks</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f5f7fa;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+
+    .header .timestamp {
+      opacity: 0.9;
+      font-size: 0.9em;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      padding: 30px;
+      background: #f8f9fa;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+
+    .stat-card .number {
+      font-size: 2.5em;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .stat-card .label {
+      color: #666;
+      font-size: 0.9em;
+      text-transform: uppercase;
+    }
+
+    .stat-card.total .number { color: #667eea; }
+    .stat-card.passed .number { color: #48bb78; }
+    .stat-card.failed .number { color: #f56565; }
+    .stat-card.skipped .number { color: #ed8936; }
+
+    .results {
+      padding: 30px;
+    }
+
+    .test-group {
+      margin-bottom: 30px;
+    }
+
+    .test-group h2 {
+      font-size: 1.3em;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .test-item {
+      padding: 12px 15px;
+      margin: 8px 0;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s;
+    }
+
+    .test-item:hover {
+      transform: translateX(5px);
+    }
+
+    .test-item.passed {
+      background: #f0fff4;
+      border-left: 4px solid #48bb78;
+    }
+
+    .test-item.failed {
+      background: #fff5f5;
+      border-left: 4px solid #f56565;
+    }
+
+    .test-item.skipped {
+      background: #fffaf0;
+      border-left: 4px solid #ed8936;
+    }
+
+    .test-icon {
+      font-size: 1.2em;
+      flex-shrink: 0;
+    }
+
+    .test-name {
+      flex: 1;
+      font-weight: 500;
+    }
+
+    .test-duration {
+      color: #718096;
+      font-size: 0.85em;
+    }
+
+    .error-details {
+      margin-top: 10px;
+      padding: 12px;
+      background: #fff;
+      border-radius: 4px;
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 0.85em;
+      color: #c53030;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .footer {
+      background: #2d3748;
+      color: white;
+      padding: 20px 30px;
+      text-align: center;
+      font-size: 0.9em;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 20px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #48bb78 0%, #38a169 100%);
+      transition: width 0.3s;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.85em;
+      font-weight: 600;
+    }
+
+    .badge.success {
+      background: #c6f6d5;
+      color: #22543d;
+    }
+
+    .badge.warning {
+      background: #feebc8;
+      color: #7c2d12;
+    }
+
+    .badge.error {
+      background: #fed7d7;
+      color: #742a2a;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🧪 Claude Code Hooks 测试报告</h1>
+      <div class="timestamp">
+        生成时间: 2025/10/06 14:47:49
+      </div>
+      <div style="margin-top: 15px;">
+        <span class="badge error">✗ 33 个失败</span>
+      </div>
+    </div>
+
+    <div class="summary">
+      <div class="stat-card total">
+        <div class="label">总测试数</div>
+        <div class="number">97</div>
+      </div>
+      <div class="stat-card passed">
+        <div class="label">通过</div>
+        <div class="number">64</div>
+      </div>
+      <div class="stat-card failed">
+        <div class="label">失败</div>
+        <div class="number">33</div>
+      </div>
+      <div class="stat-card skipped">
+        <div class="label">跳过</div>
+        <div class="number">0</div>
+      </div>
+    </div>
+
+    <div style="padding: 0 30px;">
+      <div style="text-align: center; margin: 20px 0;">
+        <div style="font-size: 2em; font-weight: bold; color: #f56565">
+          65.98%
+        </div>
+        <div style="color: #718096; font-size: 0.9em;">通过率</div>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 65.98%"></div>
+      </div>
+      <div style="text-align: center; color: #718096; font-size: 0.9em; margin-bottom: 20px;">
+        总耗时: 307.99 秒
+      </div>
+    </div>
+
+    <div class="results">
+      
+      <div class="test-group">
+        <h2>配置加载与环境验证</h2>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该在缺少 DEEPSEEK_API_KEY 时抛出错误</div>
+            <div class="test-duration">1ms</div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该正确设置所有默认值</div>
+            <div class="test-duration">0ms</div>
+            
+              <div class="error-details">
+                错误: 邮件功能已启用，但缺少SMTP认证信息
+                
+
+堆栈:
+Error: 邮件功能已启用，但缺少SMTP认证信息
+    at loadConfig (file:///D:/github/claude_code_hooks/dist/config.js:42:19)
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-01-config.js:54:18)
+    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该正确加载自定义配置</div>
+            <div class="test-duration">0ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该在启用邮件但缺少SMTP配置时抛出错误</div>
+            <div class="test-duration">1ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该在启用邮件但未配置收件人时抛出错误</div>
+            <div class="test-duration">1ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该在禁用邮件时不验证SMTP配置</div>
+            <div class="test-duration">0ms</div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该正确解析多个收件人</div>
+            <div class="test-duration">1ms</div>
+            
+              <div class="error-details">
+                错误: 邮件功能已启用，但缺少SMTP认证信息
+                
+
+堆栈:
+Error: 邮件功能已启用，但缺少SMTP认证信息
+    at loadConfig (file:///D:/github/claude_code_hooks/dist/config.js:42:19)
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-01-config.js:149:18)
+    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该过滤空白收件人</div>
+            <div class="test-duration">0ms</div>
+            
+              <div class="error-details">
+                错误: 邮件功能已启用，但缺少SMTP认证信息
+                
+
+堆栈:
+Error: 邮件功能已启用，但缺少SMTP认证信息
+    at loadConfig (file:///D:/github/claude_code_hooks/dist/config.js:42:19)
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-01-config.js:162:18)
+    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该正确验证 summaryFormat</div>
+            <div class="test-duration">1ms</div>
+            
+              <div class="error-details">
+                错误: 邮件功能已启用，但缺少SMTP认证信息
+                
+
+堆栈:
+Error: 邮件功能已启用，但缺少SMTP认证信息
+    at loadConfig (file:///D:/github/claude_code_hooks/dist/config.js:42:19)
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-01-config.js:172:16)
+    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该正确解析数值类型</div>
+            <div class="test-duration">0ms</div>
+            
+              <div class="error-details">
+                错误: 邮件功能已启用，但缺少SMTP认证信息
+                
+
+堆栈:
+Error: 邮件功能已启用，但缺少SMTP认证信息
+    at loadConfig (file:///D:/github/claude_code_hooks/dist/config.js:42:19)
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-01-config.js:191:18)
+    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该在 debug=true 时输出日志</div>
+            <div class="test-duration">1ms</div>
+            
+              <div class="error-details">
+                错误: 邮件功能已启用，但缺少SMTP认证信息
+                
+
+堆栈:
+Error: 邮件功能已启用，但缺少SMTP认证信息
+    at loadConfig (file:///D:/github/claude_code_hooks/dist/config.js:42:19)
+    at debugLog (file:///D:/github/claude_code_hooks/dist/config.js:54:20)
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-01-config.js:205:3)
+    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该在 debug=false 时不输出日志</div>
+            <div class="test-duration">1ms</div>
+            
+              <div class="error-details">
+                错误: 邮件功能已启用，但缺少SMTP认证信息
+                
+
+堆栈:
+Error: 邮件功能已启用，但缺少SMTP认证信息
+    at loadConfig (file:///D:/github/claude_code_hooks/dist/config.js:42:19)
+    at debugLog (file:///D:/github/claude_code_hooks/dist/config.js:54:20)
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-01-config.js:222:3)
+    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够从 .env 文件加载配置</div>
+            <div class="test-duration">0ms</div>
+            
+          </div>
+        
+      </div>
+    
+      <div class="test-group">
+        <h2>Transcript 解析功能</h2>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该正确提取包含文本的 assistant 消息</div>
+            <div class="test-duration">2ms</div>
+            
+              <div class="error-details">
+                错误: 未找到包含文本内容的assistant消息
+                
+
+堆栈:
+Error: 未找到包含文本内容的assistant消息
+    at parseTranscript (file:///D:/github/claude_code_hooks/dist/transcript-parser.js:65:19)
+    at async Object.fn (file:///D:/github/claude_code_hooks/tests/test-02-transcript-parser.js:51:18)
+    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该合并多个文本块</div>
+            <div class="test-duration">2ms</div>
+            
+              <div class="error-details">
+                错误: 未找到包含文本内容的assistant消息
+                
+
+堆栈:
+Error: 未找到包含文本内容的assistant消息
+    at parseTranscript (file:///D:/github/claude_code_hooks/dist/transcript-parser.js:65:19)
+    at async Object.fn (file:///D:/github/claude_code_hooks/tests/test-02-transcript-parser.js:75:18)
+    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该跳过纯工具调用的消息并向前查找</div>
+            <div class="test-duration">1ms</div>
+            
+              <div class="error-details">
+                错误: 未找到包含文本内容的assistant消息
+                
+
+堆栈:
+Error: 未找到包含文本内容的assistant消息
+    at parseTranscript (file:///D:/github/claude_code_hooks/dist/transcript-parser.js:65:19)
+    at async Object.fn (file:///D:/github/claude_code_hooks/tests/test-02-transcript-parser.js:113:18)
+    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该提取混合内容中的文本部分</div>
+            <div class="test-duration">3ms</div>
+            
+              <div class="error-details">
+                错误: 未找到包含文本内容的assistant消息
+                
+
+堆栈:
+Error: 未找到包含文本内容的assistant消息
+    at parseTranscript (file:///D:/github/claude_code_hooks/dist/transcript-parser.js:65:19)
+    at async Object.fn (file:///D:/github/claude_code_hooks/tests/test-02-transcript-parser.js:141:18)
+    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该在没有 assistant 消息时抛出错误</div>
+            <div class="test-duration">2ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该在所有消息都是纯工具调用时抛出错误</div>
+            <div class="test-duration">1ms</div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该正确提取会话元数据</div>
+            <div class="test-duration">1ms</div>
+            
+              <div class="error-details">
+                错误: 断言失败: 期望真值，实际为 undefined
+                
+
+堆栈:
+Error: 断言失败: 期望真值，实际为 undefined
+    at Assert.truthy (file:///D:/github/claude_code_hooks/tests/test-framework.js:195:13)
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-02-transcript-parser.js:222:10)
+    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该从最后一条 assistant 消息提取时间戳</div>
+            <div class="test-duration">1ms</div>
+            
+              <div class="error-details">
+                错误: 断言失败: 字符串 &quot;2025-10-06T06:42:41.100Z&quot; 不匹配模式 /2025-10-06T10:00:15/
+                
+
+堆栈:
+Error: 断言失败: 字符串 &quot;2025-10-06T06:42:41.100Z&quot; 不匹配模式 /2025-10-06T10:00:15/
+    at Assert.match (file:///D:/github/claude_code_hooks/tests/test-framework.js:267:13)
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-02-transcript-parser.js:254:10)
+    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该在文件为空时抛出错误</div>
+            <div class="test-duration">0ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该在 JSON 格式损坏时抛出错误</div>
+            <div class="test-duration">2ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该在文件不存在时抛出错误</div>
+            <div class="test-duration">0ms</div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该正确处理超长文本</div>
+            <div class="test-duration">20ms</div>
+            
+              <div class="error-details">
+                错误: 未找到包含文本内容的assistant消息
+                
+
+堆栈:
+Error: 未找到包含文本内容的assistant消息
+    at parseTranscript (file:///D:/github/claude_code_hooks/dist/transcript-parser.js:65:19)
+    at async Object.fn (file:///D:/github/claude_code_hooks/tests/test-02-transcript-parser.js:307:18)
+    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该正确处理特殊字符和 Unicode</div>
+            <div class="test-duration">2ms</div>
+            
+              <div class="error-details">
+                错误: 未找到包含文本内容的assistant消息
+                
+
+堆栈:
+Error: 未找到包含文本内容的assistant消息
+    at parseTranscript (file:///D:/github/claude_code_hooks/dist/transcript-parser.js:65:19)
+    at async Object.fn (file:///D:/github/claude_code_hooks/tests/test-02-transcript-parser.js:329:18)
+    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+      </div>
+    
+      <div class="test-group">
+        <h2>DeepSeek API 摘要生成</h2>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够调用 DeepSeek API 生成摘要</div>
+            <div class="test-duration">191ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该在 API 失败时使用本地算法</div>
+            <div class="test-duration">129ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该对短内容直接使用本地算法</div>
+            <div class="test-duration">41ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">本地算法应该清理 emoji 和颜文字</div>
+            <div class="test-duration">43ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">本地算法应该清理 markdown 标记</div>
+            <div class="test-duration">51ms</div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该正确生成邮件主题</div>
+            <div class="test-duration">0ms</div>
+            
+              <div class="error-details">
+                错误: 主题应包含日期
+                
+
+堆栈:
+Error: 主题应包含日期
+    at Assert.truthy (file:///D:/github/claude_code_hooks/tests/test-framework.js:195:13)
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-03-summarizer.js:164:10)
+    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">本地算法应该优先提取首段</div>
+            <div class="test-duration">47ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">本地算法应该识别关键词</div>
+            <div class="test-duration">45ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">本地算法应该提取列表项</div>
+            <div class="test-duration">43ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能处理极长文本</div>
+            <div class="test-duration">81ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能处理空文本或纯空白</div>
+            <div class="test-duration">42ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该正确处理特殊字符</div>
+            <div class="test-duration">41ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该支持不同的摘要格式配置</div>
+            <div class="test-duration">80ms</div>
+            
+          </div>
+        
+      </div>
+    
+      <div class="test-group">
+        <h2>智能检测机制</h2>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">首次运行应该返回 false</div>
+            <div class="test-duration">2ms</div>
+            
+              <div class="error-details">
+                错误: 状态文件应该被创建
+                
+
+堆栈:
+Error: 状态文件应该被创建
+    at Assert.fileExists (file:///D:/github/claude_code_hooks/tests/test-framework.js:277:13)
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-04-smart-detector.js:50:10)
+    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">Transcript 无变化应该返回 false</div>
+            <div class="test-duration">9ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">Transcript 变化但时间间隔太短应该返回 false</div>
+            <div class="test-duration">116ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">满足所有条件应该返回 true</div>
+            <div class="test-duration">3503ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">同一会话60秒内不应重复通知</div>
+            <div class="test-duration">7027ms</div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">不同会话应该独立跟踪</div>
+            <div class="test-duration">3535ms</div>
+            
+              <div class="error-details">
+                错误: 会话2应该独立通知
+                
+
+堆栈:
+Error: 会话2应该独立通知
+    at Assert.equal (file:///D:/github/claude_code_hooks/tests/test-framework.js:169:13)
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-04-smart-detector.js:156:10)
+    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">会话切换应该重置通知间隔</div>
+            <div class="test-duration">4525ms</div>
+            
+              <div class="error-details">
+                错误: 切换会话后应该能够立即通知
+                
+
+堆栈:
+Error: 切换会话后应该能够立即通知
+    at Assert.equal (file:///D:/github/claude_code_hooks/tests/test-framework.js:169:13)
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-04-smart-detector.js:181:10)
+    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该正确读写状态文件</div>
+            <div class="test-duration">10ms</div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">clearSessionState 应该删除状态文件</div>
+            <div class="test-duration">1ms</div>
+            
+              <div class="error-details">
+                错误: 状态文件应该存在
+                
+
+堆栈:
+Error: 状态文件应该存在
+    at Assert.fileExists (file:///D:/github/claude_code_hooks/tests/test-framework.js:277:13)
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-04-smart-detector.js:209:10)
+    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">文件修改应该导致哈希变化</div>
+            <div class="test-duration">121ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能处理大文件的哈希计算</div>
+            <div class="test-duration">4ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该处理不存在的文件</div>
+            <div class="test-duration">0ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能处理快速连续调用</div>
+            <div class="test-duration">78ms</div>
+            
+          </div>
+        
+      </div>
+    
+      <div class="test-group">
+        <h2>通知功能</h2>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够发送桌面通知</div>
+            <div class="test-duration">6273ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够处理特殊字符</div>
+            <div class="test-duration">7749ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够处理长文本</div>
+            <div class="test-duration">7733ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够处理空文本</div>
+            <div class="test-duration">148ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够正确显示中文</div>
+            <div class="test-duration">7583ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该包含正确的通知标题</div>
+            <div class="test-duration">7733ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够快速连续发送多条通知</div>
+            <div class="test-duration">23201ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够检测当前平台</div>
+            <div class="test-duration">0ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够处理换行符</div>
+            <div class="test-duration">7732ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够处理 Unicode 字符</div>
+            <div class="test-duration">7734ms</div>
+            
+          </div>
+        
+      </div>
+    
+      <div class="test-group">
+        <h2>邮件功能</h2>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够发送HTML邮件</div>
+            <div class="test-duration">0ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够发送摘要邮件</div>
+            <div class="test-duration">0ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够发送不带原始内容的摘要邮件</div>
+            <div class="test-duration">0ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该正确转义HTML特殊字符</div>
+            <div class="test-duration">0ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够处理超长摘要</div>
+            <div class="test-duration">0ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够发送给多个收件人</div>
+            <div class="test-duration">0ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">邮件应该包含正确的HTML结构</div>
+            <div class="test-duration">0ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够验证SMTP配置</div>
+            <div class="test-duration">0ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够处理SMTP连接错误</div>
+            <div class="test-duration">653ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该正确处理中文内容编码</div>
+            <div class="test-duration">0ms</div>
+            
+          </div>
+        
+      </div>
+    
+      <div class="test-group">
+        <h2>主流程集成测试</h2>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够完成完整的 Stop Hook 流程</div>
+            <div class="test-duration">30119ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够在智能检测模式下正确跳过</div>
+            <div class="test-duration">30122ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够在禁用所有功能时正常运行</div>
+            <div class="test-duration">30110ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够处理无效的 JSON 输入</div>
+            <div class="test-duration">280ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够处理 transcript 文件不存在</div>
+            <div class="test-duration">280ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够并行执行通知和邮件任务</div>
+            <div class="test-duration">30113ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够处理配置加载错误</div>
+            <div class="test-duration">30121ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够处理 stdin 读取超时</div>
+            <div class="test-duration">111ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够提取并使用会话元数据</div>
+            <div class="test-duration">30118ms</div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">DEBUG 模式应该输出详细日志</div>
+            <div class="test-duration">30124ms</div>
+            
+          </div>
+        
+      </div>
+    
+      <div class="test-group">
+        <h2>边界条件与错误处理</h2>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该能够处理极长的配置值</div>
+            <div class="test-duration">1ms</div>
+            
+              <div class="error-details">
+                错误: require is not defined
+                
+
+堆栈:
+ReferenceError: require is not defined
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:32:28)
+    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该能够处理空字符串配置</div>
+            <div class="test-duration">0ms</div>
+            
+              <div class="error-details">
+                错误: require is not defined
+                
+
+堆栈:
+ReferenceError: require is not defined
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:54:28)
+    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该能够处理配置中的特殊字符</div>
+            <div class="test-duration">0ms</div>
+            
+              <div class="error-details">
+                错误: require is not defined
+                
+
+堆栈:
+ReferenceError: require is not defined
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:74:28)
+    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该能够处理极小的 transcript 文件</div>
+            <div class="test-duration">0ms</div>
+            
+              <div class="error-details">
+                错误: require is not defined
+                
+
+堆栈:
+ReferenceError: require is not defined
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:91:31)
+    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该能够处理大型 transcript 文件</div>
+            <div class="test-duration">2ms</div>
+            
+              <div class="error-details">
+                错误: require is not defined
+                
+
+堆栈:
+ReferenceError: require is not defined
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:121:31)
+    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该能够处理损坏的 Unicode</div>
+            <div class="test-duration">0ms</div>
+            
+              <div class="error-details">
+                错误: require is not defined
+                
+
+堆栈:
+ReferenceError: require is not defined
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:144:31)
+    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该能够处理并发操作</div>
+            <div class="test-duration">0ms</div>
+            
+              <div class="error-details">
+                错误: require is not defined
+                
+
+堆栈:
+ReferenceError: require is not defined
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:154:57)
+    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该能够处理内存压力</div>
+            <div class="test-duration">0ms</div>
+            
+              <div class="error-details">
+                错误: require is not defined
+                
+
+堆栈:
+ReferenceError: require is not defined
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:180:31)
+    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够处理快速连续的文件操作</div>
+            <div class="test-duration">122ms</div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该能够处理路径中的特殊字符</div>
+            <div class="test-duration">1ms</div>
+            
+              <div class="error-details">
+                错误: require is not defined
+                
+
+堆栈:
+ReferenceError: require is not defined
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:227:31)
+    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该能够访问系统临时目录</div>
+            <div class="test-duration">0ms</div>
+            
+              <div class="error-details">
+                错误: require is not defined
+                
+
+堆栈:
+ReferenceError: require is not defined
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:236:14)
+    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该能够正确处理环境变量覆盖</div>
+            <div class="test-duration">0ms</div>
+            
+              <div class="error-details">
+                错误: require is not defined
+                
+
+堆栈:
+ReferenceError: require is not defined
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:258:26)
+    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">应该能够处理异常的时间戳格式</div>
+            <div class="test-duration">3ms</div>
+            
+              <div class="error-details">
+                错误: require is not defined
+                
+
+堆栈:
+ReferenceError: require is not defined
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:281:38)
+    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item failed">
+            <div class="test-icon">
+              ✗
+            </div>
+            <div class="test-name">长时间运行的操作应该正常完成</div>
+            <div class="test-duration">0ms</div>
+            
+              <div class="error-details">
+                错误: require is not defined
+                
+
+堆栈:
+ReferenceError: require is not defined
+    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-08-edge-cases.js:293:20)
+    at TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:20)
+    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)
+    at async main (file:///D:/github/claude_code_hooks/tests/run-all-tests.js:63:19)
+              </div>
+            
+          </div>
+        
+          <div class="test-item passed">
+            <div class="test-icon">
+              ✓
+            </div>
+            <div class="test-name">应该能够正确清理资源</div>
+            <div class="test-duration">3ms</div>
+            
+          </div>
+        
+      </div>
+    
+    </div>
+
+    <div class="footer">
+      <div>Claude Code Hooks - 自动化测试报告</div>
+      <div style="margin-top: 5px; opacity: 0.8;">
+        Node v24.4.1 | win32 x64
+      </div>
+    </div>
+  </div>
+</body>
+</html>

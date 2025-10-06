@@ -7,7 +7,9 @@
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "hook": "node dist/index.js"
+    "hook": "node dist/index.js",
+    "test": "node tests/run-all-tests.js",
+    "test:watch": "nodemon --watch tests --exec npm test"
   },
   "keywords": [
     "claude-code",

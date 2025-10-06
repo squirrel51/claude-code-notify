@@ -1,0 +1,283 @@
+{
+  "total": 39,
+  "passed": 35,
+  "failed": 4,
+  "skipped": 0,
+  "passRate": "89.74",
+  "duration": 19838,
+  "results": [
+    {
+      "name": "配置加载与环境验证 > 应该在缺少 DEEPSEEK_API_KEY 时抛出错误",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 1
+    },
+    {
+      "name": "配置加载与环境验证 > 应该正确设置所有默认值",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 0
+    },
+    {
+      "name": "配置加载与环境验证 > 应该正确加载自定义配置",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 1
+    },
+    {
+      "name": "配置加载与环境验证 > 应该在启用邮件但缺少SMTP配置时抛出错误",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 1
+    },
+    {
+      "name": "配置加载与环境验证 > 应该在启用邮件但未配置收件人时抛出错误",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 0
+    },
+    {
+      "name": "配置加载与环境验证 > 应该在禁用邮件时不验证SMTP配置",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 1
+    },
+    {
+      "name": "配置加载与环境验证 > 应该正确解析多个收件人",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 0
+    },
+    {
+      "name": "配置加载与环境验证 > 应该过滤空白收件人",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 0
+    },
+    {
+      "name": "配置加载与环境验证 > 应该正确验证 summaryFormat",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 1
+    },
+    {
+      "name": "配置加载与环境验证 > 应该正确解析数值类型",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 0
+    },
+    {
+      "name": "配置加载与环境验证 > 应该在 debug=true 时输出日志",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 1
+    },
+    {
+      "name": "配置加载与环境验证 > 应该在 debug=false 时不输出日志",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 1
+    },
+    {
+      "name": "配置加载与环境验证 > 应该能够从 .env 文件加载配置",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 0
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 应该能够调用 DeepSeek API 生成摘要",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 242
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 应该在 API 失败时使用本地算法",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 130
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 应该对短内容直接使用本地算法",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 42
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 本地算法应该清理 emoji 和颜文字",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 45
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 本地算法应该清理 markdown 标记",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 47
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 应该正确生成邮件主题",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 18
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 本地算法应该优先提取首段",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 49
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 本地算法应该识别关键词",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 45
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 本地算法应该提取列表项",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 45
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 应该能处理极长文本",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 82
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 应该能处理空文本或纯空白",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 49
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 应该正确处理特殊字符",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 41
+    },
+    {
+      "name": "DeepSeek API 摘要生成 > 应该支持不同的摘要格式配置",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 88
+    },
+    {
+      "name": "智能检测机制 > 首次运行应该返回 false",
+      "status": "failed",
+      "error": "状态文件应该被创建",
+      "stack": "Error: 状态文件应该被创建\n    at Assert.fileExists (file:///D:/github/claude_code_hooks/tests/test-framework.js:277:13)\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-04-smart-detector.js:50:10)\n    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-quick-test.js:28:19)",
+      "duration": 2
+    },
+    {
+      "name": "智能检测机制 > Transcript 无变化应该返回 false",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 10
+    },
+    {
+      "name": "智能检测机制 > Transcript 变化但时间间隔太短应该返回 false",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 112
+    },
+    {
+      "name": "智能检测机制 > 满足所有条件应该返回 true",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 3503
+    },
+    {
+      "name": "智能检测机制 > 同一会话60秒内不应重复通知",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 7019
+    },
+    {
+      "name": "智能检测机制 > 不同会话应该独立跟踪",
+      "status": "failed",
+      "error": "会话1应该通知",
+      "stack": "Error: 会话1应该通知\n    at Assert.equal (file:///D:/github/claude_code_hooks/tests/test-framework.js:169:13)\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-04-smart-detector.js:151:10)\n    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-quick-test.js:28:19)",
+      "duration": 3517
+    },
+    {
+      "name": "智能检测机制 > 会话切换应该重置通知间隔",
+      "status": "failed",
+      "error": "切换会话后应该能够立即通知",
+      "stack": "Error: 切换会话后应该能够立即通知\n    at Assert.equal (file:///D:/github/claude_code_hooks/tests/test-framework.js:169:13)\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-04-smart-detector.js:181:10)\n    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-quick-test.js:28:19)",
+      "duration": 4524
+    },
+    {
+      "name": "智能检测机制 > 应该正确读写状态文件",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 10
+    },
+    {
+      "name": "智能检测机制 > clearSessionState 应该删除状态文件",
+      "status": "failed",
+      "error": "状态文件应该存在",
+      "stack": "Error: 状态文件应该存在\n    at Assert.fileExists (file:///D:/github/claude_code_hooks/tests/test-framework.js:277:13)\n    at Object.fn (file:///D:/github/claude_code_hooks/tests/test-04-smart-detector.js:209:10)\n    at async TestSuite.run (file:///D:/github/claude_code_hooks/tests/test-framework.js:138:9)\n    at async TestRunner.runAll (file:///D:/github/claude_code_hooks/tests/test-framework.js:391:7)\n    at async main (file:///D:/github/claude_code_hooks/tests/run-quick-test.js:28:19)",
+      "duration": 1
+    },
+    {
+      "name": "智能检测机制 > 文件修改应该导致哈希变化",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 125
+    },
+    {
+      "name": "智能检测机制 > 应该能处理大文件的哈希计算",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 3
+    },
+    {
+      "name": "智能检测机制 > 应该处理不存在的文件",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 1
+    },
+    {
+      "name": "智能检测机制 > 应该能处理快速连续调用",
+      "status": "passed",
+      "error": null,
+      "stack": null,
+      "duration": 77
+    }
+  ]
+}
