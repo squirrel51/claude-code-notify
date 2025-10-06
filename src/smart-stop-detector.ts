@@ -12,11 +12,12 @@ interface SessionState {
   lastToolUseTimestamp: number;
   lastTranscriptHash: string;
   lastNotificationTimestamp: number;
+  lastSessionId: string;  // 跟踪会话ID，防止不同会话混淆
 }
 
 const STATE_FILE = path.join(os.tmpdir(), 'claude-code-hook-state.json');
 const IDLE_TIMEOUT_MS = 3000; // 3秒内没有新的工具调用，认为会话结束
-const MIN_NOTIFICATION_INTERVAL_MS = 10000; // 最小通知间隔10秒，避免频繁通知
+const MIN_NOTIFICATION_INTERVAL_MS = 60000; // 最小通知间隔60秒，避免频繁通知
 
 /**
  * 读取会话状态
@@ -61,14 +62,16 @@ function calculateTranscriptHash(transcriptPath: string): string {
 /**
  * 检测是否应该发送通知
  * @param transcriptPath transcript.jsonl 文件路径
+ * @param sessionId 当前会话ID
  * @returns true 表示应该发送通知，false 表示跳过
  */
-export function shouldSendNotification(transcriptPath: string): boolean {
+export function shouldSendNotification(transcriptPath: string, sessionId: string): boolean {
   const now = Date.now();
   const currentHash = calculateTranscriptHash(transcriptPath);
 
   debugLog('智能检测：检查是否应该发送通知');
   debugLog('当前时间:', new Date(now).toISOString());
+  debugLog('会话ID:', sessionId);
   debugLog('Transcript 哈希:', currentHash);
 
   const state = readSessionState();
@@ -80,6 +83,7 @@ export function shouldSendNotification(transcriptPath: string): boolean {
       lastToolUseTimestamp: now,
       lastTranscriptHash: currentHash,
       lastNotificationTimestamp: 0,
+      lastSessionId: sessionId,
     });
     return false;
   }
@@ -87,8 +91,9 @@ export function shouldSendNotification(transcriptPath: string): boolean {
   // 情况2: Transcript 没有变化，跳过
   if (state.lastTranscriptHash === currentHash) {
     debugLog('智能检测：Transcript 无变化，跳过通知');
-    // 更新时间戳
+    // 更新时间戳和会话ID
     state.lastToolUseTimestamp = now;
+    state.lastSessionId = sessionId;
     writeSessionState(state);
     return false;
   }
@@ -99,14 +104,17 @@ export function shouldSendNotification(transcriptPath: string): boolean {
     debugLog(`智能检测：距离上次工具调用仅 ${timeSinceLastToolUse}ms，认为还在工作中`);
     state.lastToolUseTimestamp = now;
     state.lastTranscriptHash = currentHash;
+    state.lastSessionId = sessionId;
     writeSessionState(state);
     return false;
   }
 
-  // 情况4: 距离上次通知时间太短，避免频繁通知
+  // 情况4: 同一会话且距离上次通知时间太短，避免频繁通知
   const timeSinceLastNotification = now - state.lastNotificationTimestamp;
-  if (timeSinceLastNotification < MIN_NOTIFICATION_INTERVAL_MS) {
-    debugLog(`智能检测：距离上次通知仅 ${timeSinceLastNotification}ms，跳过以避免频繁通知`);
+  const isSameSession = state.lastSessionId === sessionId;
+
+  if (isSameSession && timeSinceLastNotification < MIN_NOTIFICATION_INTERVAL_MS) {
+    debugLog(`智能检测：同一会话(${sessionId})且距离上次通知仅 ${timeSinceLastNotification}ms，跳过以避免频繁通知`);
     state.lastToolUseTimestamp = now;
     state.lastTranscriptHash = currentHash;
     writeSessionState(state);
@@ -115,9 +123,11 @@ export function shouldSendNotification(transcriptPath: string): boolean {
 
   // 情况5: 满足所有条件，应该发送通知！
   debugLog('智能检测：✅ 检测到会话结束，应该发送通知！');
+  debugLog(`会话切换: ${state.lastSessionId} -> ${sessionId}`);
   state.lastToolUseTimestamp = now;
   state.lastTranscriptHash = currentHash;
   state.lastNotificationTimestamp = now;
+  state.lastSessionId = sessionId;
   writeSessionState(state);
   return true;
 }

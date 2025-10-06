@@ -53,7 +53,7 @@ async function main() {
 
     if (smartDetectionEnabled) {
       console.error('🧠 智能检测模式启用');
-      const should = shouldSendNotification(transcript_path);
+      const should = shouldSendNotification(transcript_path, session_id);
       if (!should) {
         console.error('⏭️  智能检测判断：暂不发送通知（会话可能还在继续）');
         console.error('\n========================================');
