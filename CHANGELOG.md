@@ -5,6 +5,125 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.3.0] - 2025-10-06
+
+### ⚡ 重大变更
+
+- **AI API 迁移**: 从 Google Gemini API 切换到 DeepSeek API
+  - **原因**: DeepSeek 提供更高性价比和兼容性
+  - **变更**:
+    - SDK: `@google/genai` → `openai@6.1.0`
+    - API: Google Gemini → DeepSeek (OpenAI 兼容接口)
+    - 模型: `gemini-2.0-flash-exp` → `deepseek-chat`
+    - Base URL: `https://api.deepseek.com`
+  - **环境变量**:
+    - `GEMINI_API_KEY` → `DEEPSEEK_API_KEY`
+    - 新增 `DEEPSEEK_API_BASE_URL`
+    - 新增 `DEEPSEEK_MODEL`
+  - **影响**: 现有用户需更新 .env 配置，参考 .env.example
+  - **文件**:
+    - `src/config.ts:12-15` - 配置接口更新
+    - `src/config.ts:50-53` - 加载逻辑更新
+    - `src/config.ts:75-77` - 验证逻辑更新
+    - `src/summarizer.ts:5-88` - API 调用完全重写
+  - **依赖清理**: 移除 342 行 Google Gemini 相关依赖
+
+### 🐛 重要修复
+
+- **重复通知问题**（用户反馈）: 修复同一会话内频繁触发通知的问题
+  - **问题**:
+    - 相同会话短时间内多次触发通知（如 9:59、10:00）
+    - 根本原因：缺少会话级别的通知去重机制
+    - `MIN_NOTIFICATION_INTERVAL_MS = 10000` (10秒) 过短
+  - **解决方案**:
+    - **增加通知间隔**: 10秒 → 60秒（src/smart-stop-detector.ts:20）
+    - **会话ID跟踪**: 新增 `lastSessionId` 字段到 `SessionState`
+    - **会话级去重**: 检测同一会话内的重复通知并跳过
+    - **函数签名更新**: `shouldSendNotification(transcriptPath, sessionId)`
+  - **实现细节**:
+    ```typescript
+    // 新增会话ID跟踪
+    interface SessionState {
+      lastToolUseTimestamp: number;
+      lastTranscriptHash: string;
+      lastNotificationTimestamp: number;
+      lastSessionId: string;  // NEW
+    }
+
+    // 同一会话内防重复
+    const isSameSession = state.lastSessionId === sessionId;
+    if (isSameSession && timeSinceLastNotification < MIN_NOTIFICATION_INTERVAL_MS) {
+      return false; // 跳过通知
+    }
+    ```
+  - **影响**: 现在每个会话最多 60 秒内只通知一次，避免频繁打扰
+  - **文件**:
+    - `src/smart-stop-detector.ts:15` - 新增 `lastSessionId` 字段
+    - `src/smart-stop-detector.ts:20` - 增加 `MIN_NOTIFICATION_INTERVAL_MS` 到 60000
+    - `src/smart-stop-detector.ts:68` - 函数签名添加 `sessionId` 参数
+    - `src/smart-stop-detector.ts:112-122` - 新增会话级去重逻辑
+    - `src/index.ts:56` - 调用时传递 `session_id` 参数
+
+### 📝 配置变更
+
+**必须更新 .env 配置**:
+
+```env
+# OLD (移除)
+# GEMINI_API_KEY=your_gemini_api_key_here
+
+# NEW (必需)
+DEEPSEEK_API_KEY=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+DEEPSEEK_API_BASE_URL=https://api.deepseek.com
+DEEPSEEK_MODEL=deepseek-chat
+```
+
+**获取 DeepSeek API Key**: https://platform.deepseek.com/api_keys
+
+### 🔧 代码优化
+
+- **API 调用重构**: 使用 OpenAI SDK 统一接口
+  - 支持 OpenAI 兼容的所有 API 提供商
+  - 标准化的消息格式和参数
+  - 更好的类型安全和错误处理
+
+- **会话状态管理优化**:
+  - 所有状态写入点更新 `sessionId`
+  - 调试日志增强，显示会话切换信息
+  - 更准确的会话生命周期跟踪
+
+### 📊 统计
+
+- **提交数**: 2 个功能提交
+  - `c3677a6` - 修复通知去重问题
+  - `d3f56da` - 切换到 DeepSeek API
+- **文件变更**: 7 个文件
+  - 新增: 79 行
+  - 删除: 352 行
+  - 净减少: 273 行代码
+- **依赖优化**: package-lock.json 减少 342 行
+
+### 🎯 用户体验改进
+
+- ✅ **通知频率优化**: 每个会话最多 60 秒内只通知一次
+- ✅ **会话隔离**: 不同会话的通知互不干扰
+- ✅ **API 成本优化**: DeepSeek API 成本更低（约为 Gemini 的 1/3）
+- ✅ **代码精简**: 移除大量不必要的依赖代码
+- ✅ **更好的兼容性**: OpenAI SDK 支持更多 AI 服务提供商
+
+### ⚠️ 破坏性变更
+
+- 现有用户必须更新 `.env` 文件，将 `GEMINI_API_KEY` 替换为 `DEEPSEEK_API_KEY`
+- 如果继续使用旧的 `.env`，程序将报错：`缺少DEEPSEEK_API_KEY环境变量`
+
+### 🔗 相关资源
+
+- [DeepSeek API 文档](https://platform.deepseek.com/docs)
+- [DeepSeek API 定价](https://platform.deepseek.com/pricing)
+- [OpenAI SDK for Node.js](https://github.com/openai/openai-node)
+
+---
+
 ## [1.2.1] - 2025-10-03
 
 ### 🐛 重要修复
