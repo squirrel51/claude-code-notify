@@ -39,6 +39,29 @@ export interface Config {
   notificationEnabled: boolean;
   emailEnabled: boolean;
 
+  // 代码审查配置
+  review: {
+    enabled: boolean;
+    autoTrigger: boolean;
+    saveReport: boolean;
+    sendEmail: boolean;
+    minChanges: number;
+    checkers: {
+      git: { enabled: boolean; timeout?: number; args?: string[] };
+      typescript: { enabled: boolean; timeout?: number; args?: string[] };
+      eslint: { enabled: boolean; timeout?: number; args?: string[] };
+      prettier: { enabled: boolean; timeout?: number; args?: string[] };
+      customRules: { enabled: boolean; timeout?: number; args?: string[] };
+      ai: { enabled: boolean; timeout?: number; args?: string[] };
+    };
+  };
+
+  // 性能配置
+  performance: {
+    maxFileSizeMB: number;
+    maxFileSize: number;  // 字节
+  };
+
   // 调试模式
   debug: boolean;
 }
@@ -68,6 +91,37 @@ export function loadConfig(): Config {
     },
     notificationEnabled: process.env.NOTIFICATION_ENABLED !== 'false',
     emailEnabled: process.env.EMAIL_ENABLED !== 'false',
+    review: {
+      enabled: process.env.REVIEW_ENABLED === 'true',
+      autoTrigger: process.env.REVIEW_AUTO_TRIGGER !== 'false',
+      saveReport: process.env.REVIEW_SAVE_REPORT !== 'false',
+      sendEmail: process.env.REVIEW_SEND_EMAIL === 'true',
+      minChanges: parseInt(process.env.REVIEW_MIN_CHANGES || '1', 10),
+      checkers: {
+        git: {
+          enabled: process.env.REVIEW_GIT_ENABLED !== 'false',
+        },
+        typescript: {
+          enabled: process.env.REVIEW_TYPESCRIPT_ENABLED !== 'false',
+        },
+        eslint: {
+          enabled: process.env.REVIEW_ESLINT_ENABLED !== 'false',
+        },
+        prettier: {
+          enabled: process.env.REVIEW_PRETTIER_ENABLED !== 'false',
+        },
+        customRules: {
+          enabled: process.env.REVIEW_CUSTOM_RULES_ENABLED !== 'false',
+        },
+        ai: {
+          enabled: process.env.REVIEW_AI_ENABLED !== 'false',
+        },
+      },
+    },
+    performance: {
+      maxFileSizeMB: parseInt(process.env.MAX_FILE_SIZE_MB || '5', 10),
+      maxFileSize: parseInt(process.env.MAX_FILE_SIZE_MB || '5', 10) * 1024 * 1024,
+    },
     debug: process.env.DEBUG === 'true',
   };
 
